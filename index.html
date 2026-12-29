@@ -1,479 +1,310 @@
-<!-- START: FINAL LANDING PAGE HTML (tawa-sal.com) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tawa-Sal</title>
-  <meta name="description" content="Operator-managed services built around WhatsApp. Contact-only." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tawasal</title>
+<meta name="description" content="One inbox for WhatsApp, Instagram, Facebook, email and messages, with AI agents, automation, broadcasting and lead control.">
+<meta name="theme-color" content="#0a1733">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..600&display=swap">
+<style>
+:root{--navy:#0a1733;--deep:#122450;--ice:#c9d8f8;--line:#e3e8f3;--mute:#5d6a88;--hot:#ff6a45;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font:300 17px/1.6 Alexandria,"Segoe UI",system-ui,sans-serif;background:var(--navy);color:#fff;overflow-x:clip}
+a{color:inherit}ul,ol{list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,96px)}h2{font-size:clamp(36px,4.3vw,70px)}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid #ffb6a4;outline-offset:3px;border-radius:10px}
+.top{position:absolute;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--g)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;font-size:20px}.brand svg{width:42px;height:36px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;background:#fff;color:var(--navy);font-weight:500;text-decoration:none;transition:transform .2s}.cta:hover{transform:scale(1.04)}
+.top .cta{min-height:44px;background:#ffffff1c;color:#fff}
 
-  <style>
-    :root{
-      /* Dark / serious theme */
-      --bg0: #070A12;
-      --bg1: #0B1020;
+/* the film */
+#film{height:620vh;position:relative}
+.frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1700px}
+.bowl{position:absolute;left:50%;top:50%;width:190vmax;height:190vmax;margin:-95vmax;will-change:transform}
+.say0{position:absolute;inset:15vh var(--g) auto;text-align:center;display:grid;justify-items:center;gap:20px;z-index:3}
+.say0 p{max-width:36em;color:var(--ice)}
+.cap{position:absolute;left:var(--g);top:50%;width:min(29vw,440px);z-index:3;display:grid;gap:20px;opacity:0;transform:translateY(calc(-50% + 40px));transition:opacity .35s,transform .6s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+.cap p{color:var(--ice);font-size:clamp(17px,1.35vw,21px);line-height:1.5}
+.cap.on{opacity:1;visibility:visible;transform:translateY(-50%)}
+.cap.was{transform:translateY(calc(-50% - 40px))}
+.cam{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) calc(var(--w)/-2);transform-style:preserve-3d;will-change:transform}
 
-      --text: rgba(255,255,255,0.92);
-      --muted: rgba(255,255,255,0.72);
+.orbs i{position:absolute;left:50%;top:50%;z-index:4;width:clamp(54px,6.4vw,100px);aspect-ratio:1;margin:calc(clamp(54px,6.4vw,100px)/-2);border-radius:30%;background:var(--c);display:grid;place-items:center;box-shadow:0 24px 50px #02081a80,inset 0 2px 0 #ffffff55;will-change:transform}
+.orbs svg{width:50%;height:50%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* the app */
+.app{position:absolute;inset:0;background:#fff;color:var(--navy);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:76px 1fr;font-weight:400;font-size:16px;line-height:1.4;box-shadow:0 60px 120px #02081a99,0 0 0 1px #ffffff30}
+.rail{background:var(--deep);display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0}
+.rail>svg{width:40px;height:34px;color:#fff;margin-bottom:22px}
+.rail button{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#9db2e2;transition:background .3s,color .3s}
+.rail button.on{background:#fff;color:var(--navy)}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.views{position:relative;overflow:hidden}
+.view{position:absolute;inset:0;padding:26px 28px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .4s,transform .5s,visibility .4s}
+.view.on{opacity:1;visibility:visible;transform:none}
+.view h3{font-weight:500;font-size:25px;letter-spacing:-.02em;margin-bottom:18px}
+.av{width:44px;height:44px;border-radius:50%;background:#dfe7f8;display:grid;place-items:center;font-weight:500;font-size:15px;flex:none;position:relative}
+.ch{position:absolute;right:-5px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 2.5px #fff}
+.ch svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+b,strong{font-weight:500}
+/* inbox */
+.split{flex:1;display:grid;grid-template-columns:45% 1fr;gap:26px;min-height:0}
+.rows{overflow:hidden;position:relative}
+.row{display:flex;gap:16px;align-items:center;padding:14px 12px;border-radius:16px;height:76px}
+.row div{flex:1}.row p{color:var(--mute);font-size:15px}.row:first-child{background:#eaf0fd}
+.row em{width:10px;height:10px;transform:rotate(45deg);background:var(--hot);border-radius:2px;flex:none}.row:nth-child(n+3) em{display:none}
+.talk{background:#f3f6fc;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.talk header{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px}.talk header p{color:var(--mute);font-size:14px}
+.b{padding:12px 17px;border-radius:19px;max-width:84%;width:fit-content;overflow-wrap:anywhere}
+.in{background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 4px #0a173314}.out{background:var(--deep);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.field{margin-top:auto;background:#fff;border-radius:99px;padding:12px 20px;color:var(--mute);display:flex;justify-content:space-between}
+.pop{animation:pop .4s cubic-bezier(.2,1.4,.5,1) both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.95)}}
+.dots{display:flex;gap:5px;padding:17px}.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dot{40%{transform:translateY(-6px)}80%{transform:none}}
+/* agent */
+#agent .split{grid-template-columns:1fr 34%}
+.facts{display:flex;flex-direction:column;gap:10px}.facts div{border:1px solid var(--line);border-radius:16px;padding:13px 17px;transition:background .4s,border-color .4s}.facts span{display:block;font-size:14px;color:var(--mute)}.facts strong{display:block;min-height:1.4em}
+.facts .got{background:#eaf0fd;border-color:transparent}.facts .hand{margin-top:auto;background:var(--navy);color:#fff;opacity:0;transition:opacity .4s}.facts .hand.got{opacity:1;background:var(--navy)}.facts .hand span{color:var(--ice)}
+/* automation */
+.flow{flex:1;position:relative}
+.flow svg.w{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.w path{fill:none;stroke:#cfd8ec;stroke-width:3}.w .go{stroke:var(--hot);stroke-dasharray:1 2;stroke-dashoffset:1.02}.w .run{transition:stroke-dashoffset .6s;stroke-dashoffset:0}
+.node{position:absolute;transform:translate(-50%,-50%);width:29%;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:background .3s,color .3s,border-color .3s,scale .3s}
+.node span{display:block;font-size:14px;color:var(--mute);transition:color .3s}.node.lit{background:var(--navy);color:#fff;border-color:var(--navy);scale:1.06}.node.lit span{color:var(--ice)}
+/* broadcast */
+#cast .split{grid-template-columns:36% 1fr}#cast .split>div:last-child{display:flex;flex-direction:column;justify-content:space-between}
+.card{background:var(--deep);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}.card strong{font-size:20px;line-height:1.45}.card span{font-size:14px;color:var(--ice)}.card .go{background:#fff;color:var(--navy);border-radius:99px;text-align:center;padding:13px;font-weight:500;margin-top:auto}
+.people{display:grid;grid-template-columns:repeat(20,1fr);gap:8px;align-content:start}.people i{aspect-ratio:1;border-radius:50%;background:#e3e8f3;transition:background .35s,transform .35s}.people .s{background:#9fb6ea;transform:scale(1.12)}.people .r{background:var(--deep)}
+.nums{display:flex;gap:30px;margin-top:22px}.nums b{display:block;font-size:58px;line-height:1.1;letter-spacing:-.03em;min-width:2em}.nums span{color:var(--mute)}
+/* leads */
+.board{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;transition:transform .6s}
+.col{background:#f3f6fc;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.col h4{font-weight:500;font-size:15px;display:flex;justify-content:space-between;padding:2px 4px 4px}.col h4 span{color:var(--mute)}
+.lead{background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 1px 4px #0a173314;font-size:15px}.lead p{color:var(--mute);font-size:14px}.lead.hot{position:relative;z-index:2;background:var(--navy);color:#fff}.lead.hot p{color:var(--ice)}
 
-      --panel: rgba(255,255,255,0.04);
-      --panel2: rgba(255,255,255,0.055);
-      --border: rgba(255,255,255,0.08);
+/* pieces that float in front of the window */
+.lift{position:absolute;background:#fff;color:var(--navy);border-radius:20px;padding:15px 20px;display:flex;gap:16px;align-items:center;font-size:16px;font-weight:400;line-height:1.35;box-shadow:0 30px 60px #02081a80;opacity:0;transform:translateZ(0) scale(.9);transition:opacity .4s .1s,transform .7s .1s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.lift p{color:var(--mute);font-size:14px}.lift.on{opacity:1;transform:translateZ(110px)}
+.lift.n{background:var(--hot);color:var(--navy)}.lift.n p{color:var(--navy)}
 
-      /* Accent (single) */
-      --accent: #508AEB;
-      --accentSoft: rgba(80,138,235,0.22);
+/* after the film */
+.team{background:#fff;color:var(--navy);padding:clamp(80px,11vw,170px) var(--g);display:grid;gap:clamp(40px,5vw,80px)}
+.team h2{max-width:13em;font-size:clamp(36px,5.4vw,88px)}
+.team ol{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.team li{border-top:3px solid var(--navy);padding-top:20px;font-size:clamp(19px,1.7vw,27px);font-weight:500;letter-spacing:-.02em}
+.team li p{font-weight:300;font-size:16px;letter-spacing:0;color:var(--mute);margin-top:8px}
+.talkto{padding:clamp(70px,8vw,120px) var(--g);display:grid;grid-template-columns:1fr minmax(0,430px);gap:7vw;align-items:center;position:relative;overflow:hidden}
+.talkto>*{position:relative}.talkto>svg{position:absolute;width:130vw;height:109vw;left:-28vw;top:4vw;color:var(--deep)}
+.talkto p.l{color:var(--ice);max-width:28em;margin-top:22px;font-size:19px}.talkto h2{font-size:clamp(44px,6.4vw,104px)}
+footer{display:flex;justify-content:space-between;padding:26px var(--g);font-size:15px;color:var(--ice);position:relative}
+.chat{height:600px;background:#f4f7ff;color:#0a1733;border-radius:34px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px #02081a99}
+.chat header{display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;font-weight:500}
+.chat header span{width:42px;height:42px;border-radius:50%;background:#122450;color:#fff;display:grid;place-items:center}
+.chat header svg{width:25px;height:22px}
+.log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+.log>*{animation:pop .35s cubic-bezier(.2,1.5,.5,1) both;max-width:84%}
+.log p{padding:11px 16px;border-radius:20px;overflow-wrap:anywhere}
+.them{background:#fff;align-self:flex-start;border-bottom-left-radius:5px!important;box-shadow:0 1px 3px #0a173314}
+.me{background:#122450;color:#fff;align-self:flex-end;border-bottom-right-radius:5px!important}
+.log .opts{display:flex;flex-wrap:wrap;gap:8px;max-width:none}
+.opts button{min-height:44px;padding:0 17px;border-radius:99px;border:1.5px solid #122450;color:#122450;background:none;cursor:pointer;font-weight:500;font-size:15px}
+.opts button:hover{background:#122450;color:#fff}
+.log .cta{background:#122450;color:#fff;max-width:none;min-height:52px}
+.say{display:flex;gap:8px;padding:12px;background:#fff}
+.say input{flex:1;height:48px;border:0;border-radius:99px;background:#e9eefc;padding:0 20px;font:400 16px Alexandria,system-ui,sans-serif;color:#0a1733}
+.say button{width:48px;height:48px;border:0;border-radius:50%;background:#122450;color:#fff;cursor:pointer;display:grid;place-items:center}
+.say[hidden]{display:none}
 
-      /* Layout */
-      --maxw: 1120px;
-      --radius: 14px;
-
-      /* Fixed header */
-      --headerH: 64px;
-    }
-
-    html, body{
-      margin:0;
-      padding:0;
-      background:
-        radial-gradient(1200px 600px at 15% 10%, rgba(80,138,235,0.14), transparent 55%),
-        radial-gradient(900px 500px at 85% 0%, rgba(80,138,235,0.10), transparent 60%),
-        linear-gradient(180deg, var(--bg1), var(--bg0) 55%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* Ensure content isn't hidden under fixed header */
-    body { padding-top: var(--headerH); }
-
-    .container{
-      max-width: var(--maxw);
-      padding: 0 20px;
-      margin: 0 auto;
-    }
-
-    a { color: inherit; }
-
-    /* ========== FIXED HEADER ========== */
-    .topHeader{
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--headerH);
-      z-index: 1000;
-
-      background: rgba(7,10,18,0.65);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .topHeaderInner{
-      height: 100%;
-      display:flex;
-      align-items:center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .logoLink{
-      display:flex;
-      align-items:center;
-      gap: 12px;
-      text-decoration: none;
-      user-select: none;
-    }
-
-    .logoImg{
-      height: 80px;
-      width: auto;
-      display:block;
-    }
-
-    .ctaTop{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      text-decoration:none;
-      font-weight: 650;
-      padding: 10px 14px;
-      border-radius: 12px;
-      color: #fff;
-
-      background: linear-gradient(180deg, rgba(80,138,235,0.98), rgba(80,138,235,0.86));
-      border: 1px solid rgba(255,255,255,0.10);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
-
-      transition: filter 0.2s ease, transform 0.1s ease;
-    }
-    .ctaTop:hover{ filter: brightness(1.05); }
-    .ctaTop:active{ transform: translateY(1px); }
-
-    /* ========== HERO ========== */
-    header.hero{
-      padding: 18px 0 28px;
-      padding-top: 64px; /* pushes hero down slightly; tune 40–90px */
-    }
-
-    header.hero .container{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    /* HERO TEXT ROW (this was missing / incorrectly pasted into HTML) */
-    .heroTextRow{
-      display:flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .heroKicker{
-  font-size: 15px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 900;
-  color: var(--accent);
-  margin-bottom: 14px;
+@media(max-width:860px){
+body{font-size:16px}
+.say0{inset:104px 20px auto;gap:16px}
+.cap{top:84px;left:20px;right:20px;width:auto;gap:8px;transform:translateY(24px)}.cap.on{transform:none}.cap.was{transform:translateY(-24px)}.cap p{font-size:16px}
+.app{grid-template-columns:1fr;grid-template-rows:1fr 62px;border-radius:26px;font-size:15px}
+.rail{grid-row:2;flex-direction:row;justify-content:space-around;padding:0 8px;gap:0}.rail>svg{display:none}.rail button{width:46px;height:46px}
+.view{padding:18px 14px}.view h3{font-size:21px;margin:0 6px 12px}
+#inbox .split{grid-template-columns:1fr}#inbox .talk{display:none}.row{padding:12px 8px;gap:14px}
+#agent .split,#cast .split{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:12px}
+#agent .talk{padding:14px;overflow:hidden}#agent .talk header{padding-bottom:10px;margin:0}#agent .field{display:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts div{padding:8px 12px}.facts .hand{margin:0}
+.node{width:32%;padding:9px 8px;font-size:13px;border-radius:13px}.node.wide{width:66%}.node span{font-size:12px}
+#cast .split{grid-template-rows:auto 1fr}.card{padding:15px;gap:6px}.card .go{display:none}.people{gap:5px}.card strong{font-size:16px}.nums{gap:24px;margin-top:14px}.nums b{font-size:29px}
+.board{grid-template-columns:repeat(4,150px);gap:10px}.col{padding:10px}
+.lift{display:none}
+.team ol{grid-template-columns:1fr 1fr}
+.talkto{grid-template-columns:1fr;gap:34px}.chat{height:560px}
 }
-
-    .heroTitle{
-      margin: 0;
-      font-size: 46px;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      font-weight: 650;
-      width: 100%;
-      text-align: center;
-    }
-
-    .heroSubtitle{
-      margin: 0 0 4px;
-      font-size: 18px;
-      color: var(--muted);
-      width: 100%;
-      text-align: center;
-    }
-
-    .heroImage{
-      width: 100%;
-      max-width: 1180px;
-      margin: 10px auto 0;
-      position: relative;
-
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      overflow: hidden;
-    }
-
-    /* Blend / vignette overlay */
-    .heroArt{
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(85% 75% at 50% 45%, rgba(7,10,18,0) 55%, rgba(7,10,18,0.55) 100%),
-        radial-gradient(800px 420px at 50% 15%, rgba(80,138,235,0.18), transparent 60%);
-      pointer-events: none;
-    }
-
-    .heroImage img{
-      width: 100%;
-      height: auto;
-      display: block;
-      transform: scale(1.08);
-      transform-origin: center;
-    }
-
-    .divider{
-      height: 1px;
-      background: rgba(255,255,255,0.08);
-      margin: 22px 0 0;
-      width: 100%;
-    }
-
-    /* Reduce space directly below hero divider only */
-    header.hero .divider{ margin-top: 10px; }
-
-    /* ========== SECTIONS ========== */
-    section{
-      padding: 56px 0;
-    }
-
-    .sectionTitle{
-      margin: 0 0 12px;
-      font-size: 20px;
-      letter-spacing: -0.01em;
-      font-weight: 650;
-      color: rgba(255,255,255,0.90);
-    }
-
-    p{
-      margin: 0 0 14px;
-      color: var(--muted);
-    }
-
-    /* REMOVE / REPLACE */
-    .rrGrid{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 12px;
-      justify-content: center;
-    }
-
-    .rrBlock{
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .rrLabel{
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.85);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .rrList{
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .rrList li{
-      display:flex;
-      gap: 10px;
-      align-items:flex-start;
-      color: rgba(255,255,255,0.84);
-    }
-
-    .rrDot{
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      margin-top: 7px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accentSoft);
-      flex: 0 0 auto;
-    }
-
-    /* Contact card */
-    .contactCard{
-      margin-top: 10px;
-      padding: 18px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
-      max-width: 80ch;
-    }
-
-    .contactCta{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      text-decoration:none;
-      font-weight: 650;
-      padding: 12px 16px;
-      border-radius: 12px;
-      color: #fff;
-      background: linear-gradient(180deg, rgba(80,138,235,0.98), rgba(80,138,235,0.86));
-      border: 1px solid rgba(255,255,255,0.10);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
-      transition: filter 0.2s ease, transform 0.1s ease;
-      margin-top: 6px;
-    }
-    .contactCta:hover{ filter: brightness(1.05); }
-    .contactCta:active{ transform: translateY(1px); }
-
-    /* RR section: reduce only its top padding */
-    .rrSection { padding-top: 34px; }
-
-    /* Responsive */
-    @media (max-width: 860px){
-      .heroTitle{ font-size: 38px; }
-      .heroSubtitle{ font-size: 16px; }
-      .rrGrid{ grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 520px){
-      header.hero{ padding: 36px 0 38px; padding-top: 48px; }
-      section{ padding: 50px 0; }
-      .rrSection { padding-top: 30px; }
-      header.hero .divider{ margin-top: 8px; }
-      .heroTitle{ font-size: 34px; }
-      .ctaTop{ padding: 10px 12px; border-radius: 12px; }
-      .logoImg{ height: 64px; }
-    }
-
-    /* Desktop-only refinements */
-    @media (min-width: 861px){
-      :root { --headerH: 80px; }
-      .logoImg{ height: 80px; }
-
-      .rrGrid{
-        grid-template-columns: repeat(2, 360px);
-        justify-content: center;
-        gap: 16px;
-        align-items: start;
-        margin-top: 16px;
-      }
-
-      .rrBlock{
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        align-self: start;
-        padding: 12px;
-        text-align: left;
-      }
-
-      .rrLabel{ font-size: 11px; margin-bottom: 6px; }
-      .rrList{ gap: 4px; }
-      .rrList, .rrLabel{ text-align: left; }
-      .rrList li{ align-items: flex-start; font-size: 14px; gap: 8px; }
-    }
-
-    /* Utility: center alignment for designated sections only */
-    .centeredSection { text-align: center; }
-    .centeredSection .sectionTitle { margin-left: auto; margin-right: auto; }
-    .centeredSection .divider { margin-left: auto; margin-right: auto; }
-    .centeredSection .contactCard { margin-left: auto; margin-right: auto; text-align: center; }
-  </style>
+@media(max-width:860px) and (max-height:760px){
+.cap{top:72px}.people{grid-template-columns:repeat(30,1fr);gap:3px}.card span{display:none}.card strong{font-size:15px}.nums b{font-size:26px;line-height:1}
+#agent .talk header,.facts span{display:none}.node{padding:6px 8px;line-height:1.25}.node span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-
-  <!-- FIXED HEADER -->
-  <div class="topHeader">
-    <div class="container topHeaderInner">
-      <a class="logoLink" href="#" aria-label="Tawa-Sal">
-        <img class="logoImg" src="logo.png" alt="Tawa-Sal logo" />
-      </a>
-
-      <a class="ctaTop"
-         href="https://wa.me/96176832919?text=Hello%20Tawasal%20team%2C%0A%0AName%3A%0ABusiness%20name%3A%0A%0AWhat%20is%20the%20main%20purpose%20of%20your%20message%3F%20(choose%20one%20number)%0A1)%20Promotions%20%2F%20offers%0A2)%20Announcements%20%2F%20updates%0A3)%20Notifications%20%2F%20alerts%0A4)%20Other"
-         target="_blank" rel="noopener noreferrer">
-        Get started
-      </a>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="138 180 424 356"><path fill="currentColor" d="M141 188Q350 276 559 188Q490 254 350 254Q210 254 141 188zM334 263h32v269h-32zM331 185l16 16-16 16-16-16zM369 185l16 16-16 16-16-16z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8.500 8.500 0 1 1 8.500 19zM9 8.500c0 3.500 3 6.500 6.500 6.500"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M16 3h-1.500a4 4 0 0 0-4 4v14M7 12h8"/></symbol>
+<symbol id="em" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></symbol>
+<symbol id="sm" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol></svg>
+<header class="top"><a class="brand" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>Tawasal</a></header>
+<main>
+<div id="film"><div class="frame">
+  <svg class="bowl" viewBox="-100 -100 200 200" aria-hidden="true"><path fill="#122450" d="M-78 -14Q0 46 78 -14Q50 40 0 40Q-50 40 -78 -14z"/></svg>
+  <div class="say0"><h1>Every message, one inbox</h1><p>WhatsApp, Instagram, Facebook, email and messages together, with AI agents, automation, broadcasting and lead control.</p><a class="cta" href="#talk">Get started</a></div>
+  <div class="orbs" aria-hidden="true"><i style="--c:#1fae54"><svg><use href="#wa"/></svg></i><i style="--c:#e1306c"><svg><use href="#ig"/></svg></i><i style="--c:#1877f2"><svg><use href="#fb"/></svg></i><i style="--c:#e59a00"><svg><use href="#em"/></svg></i><i style="--c:#7a63f0"><svg><use href="#sm"/></svg></i></div>
+  <div class="cap"><h2>Unified inbox</h2><p>WhatsApp, Instagram, Facebook, email and messages land in one place. No more switching between phones.</p></div>
+  <div class="cap"><h2>AI agents</h2><p>They reply to common questions, collect the details you need, and hand over to your team.</p></div>
+  <div class="cap"><h2>Automation</h2><p>Each message takes the right path by itself, from the first hello to the follow-up.</p></div>
+  <div class="cap"><h2>Broad&shy;casting</h2><p>Send one offer, update or alert to everyone who should get it, and see who read it.</p></div>
+  <div class="cap"><h2>Lead control</h2><p>See where every lead stands, and who is taking care of it.</p></div>
+  <div class="cam" id="cam">
+    <div class="app" role="img" aria-label="Sample of the Tawasal app"><nav class="rail" id="rail"><svg><use href="#mark"/></svg></nav><div class="views">
+      <div class="view on" id="inbox"><h3>Inbox</h3><div class="split"><div class="rows" id="rows"></div><div class="talk" id="talk1"></div></div></div>
+      <div class="view" id="agent"><h3>AI agent</h3><div class="split"><div class="talk"><header><span class="av">LH<span class="ch" style="--c:#e1306c"><svg><use href="#ig"/></svg></span></span><div><strong>Lina Haddad</strong><p>Instagram</p></div></header><div id="aichat" style="display:contents"></div><div class="field">Agent is replying</div></div>
+        <div class="facts" id="facts"><div><span>Name</span><strong></strong></div><div><span>Wants</span><strong></strong></div><div><span>City</span><strong></strong></div><div class="hand"><span>Handed over to</span><strong>Maya, sales</strong></div></div></div></div>
+      <div class="view" id="auto"><h3>Automation</h3><div class="flow" id="flow"></div></div>
+      <div class="view" id="cast"><h3>Broadcast</h3><div class="split"><div class="card"><span>Weekend offer</span><strong>Free delivery on all tables this weekend. Reply YES to book yours.</strong><div class="go">Send to 240 people</div></div><div><div class="people" id="people"></div><div class="nums"><div><b id="n1">0</b><span>Sent</span></div><div><b id="n2">0</b><span>Read</span></div><div><b id="n3">0</b><span>Replied</span></div></div></div></div></div>
+      <div class="view" id="leads"><h3>Leads</h3><div class="board" id="board"></div></div>
+    </div></div>
+    <div class="lift" style="left:250px;bottom:-36px"><span class="av">LH<span class="ch" style="--c:#e1306c"><svg><use href="#ig"/></svg></span></span><div><strong>Lina Haddad</strong><p>Is the oak table still available?</p></div></div>
+    <div class="lift n" style="right:40px;bottom:-34px"><div><strong>Details collected</strong><p>Ready for your team</p></div></div>
+    <div class="lift" style="right:60px;bottom:-36px"><div><strong>Follow up tomorrow</strong><p>Runs by itself</p></div></div>
+    <div class="lift n" style="right:46px;top:-30px"><div><strong>Lina replied YES</strong><p>Weekend offer</p></div></div>
+    <div class="lift" style="right:30px;bottom:-34px"><span class="av">LH</span><div><strong>Lina is now a customer</strong><p>Handled by Maya</p></div></div>
   </div>
+</div></div>
+<section class="team"><h2>Set up and run by our team, not left to you</h2>
+<ol><li>Reviewed<p>We look at how you use messaging today.</p></li><li>Configured<p>We connect your channels and build the workflows.</p></li><li>Executed<p>Our team runs them for you.</p></li><li>Monitored<p>Activity is logged, so you can see what is happening.</p></li></ol></section>
+<section class="talkto" id="talk"><svg aria-hidden="true"><use href="#mark"/></svg><div><h2>Let’s talk</h2><p class="l">Answer three short questions and send them to our team on WhatsApp.</p></div>
+  <div class="chat"><header><span><svg aria-hidden="true"><use href="#mark"/></svg></span>Tawasal</header><div class="log" id="log" aria-live="polite"></div>
+  <form class="say" id="say"><input id="msg" aria-label="Your answer" autocomplete="off"><button aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form></div></section>
+</main>
+<footer><span>Tawasal</span><span>App shown with sample data</span><span lang="ar" dir="rtl">تواصل</span></footer>
+<script>
+/* The chat: three short questions, then WhatsApp opens with the answers written in. */
+{
+const log=document.getElementById('log'),say=document.getElementById('say'),msg=document.getElementById('msg'),a={};
+const add=(cls,text)=>{const p=document.createElement('p');p.className=cls;p.textContent=text;log.append(p);log.scrollTop=1e6;return p};
+const purposes=['Unified inbox','AI agents','Automation','Broadcasting','Lead control'];
+let step=0;
+const ask=()=>{
+  if(step===0){add('them','Hello! What’s your name?');msg.placeholder='Your name'}
+  if(step===1){add('them','Nice to meet you. What’s your business called?');msg.placeholder='Business name'}
+  if(step===2){say.hidden=true;add('them','What do you need most?');
+    const o=document.createElement('div');o.className='opts';
+    purposes.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{o.remove();next(t)};o.append(b)});log.append(o);log.scrollTop=1e6}
+  if(step===3){add('them','Your message is ready. Send it to our team on WhatsApp.');
+    const l=document.createElement('a');l.className='cta';l.target='_blank';l.rel='noopener noreferrer';l.textContent='Open WhatsApp';
+    l.href='https://wa.me/96176832919?text='+encodeURIComponent(`Hello Tawasal team,\n\nName: ${a[0]}\nBusiness name: ${a[1]}\nI need: ${a[2]}`);
+    log.append(l);log.scrollTop=1e6}
+};
+const next=t=>{a[step++]=t;add('me',t);setTimeout(ask,450)};
+let busy=0;
+say.addEventListener('submit',e=>{e.preventDefault();const t=msg.value.trim();if(!t||busy)return;busy=1;setTimeout(()=>busy=0,460);msg.value='';next(t)});
+ask();
+}
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const CH={wa:['#1fae54','WhatsApp'],ig:['#e1306c','Instagram'],fb:['#1877f2','Facebook'],em:['#e59a00','Email'],sm:['#7a63f0','Messages']};
+const av=(n,c)=>`<span class="av">${n.split(' ').map(w=>w[0]).join('')}${c?`<span class="ch" style="--c:${CH[c][0]}"><svg><use href="#${c}"/></svg></span>`:''}</span>`;
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="container">
-      <div class="heroTextRow">
-          <div class="heroKicker">Connecting you all</div>
-        <h1 class="heroTitle">Operator-managed services built around WhatsApp</h1>
-        <p class="heroSubtitle">
-          We design and operate WhatsApp-based messaging workflows with reliability, control, and operational oversight.
-        </p>
-      </div>
+/* menu inside the app */
+const icons=['<path d="M4 5h16v11h-9l-5 4v-4H4z"/>','<path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/>','<circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="12" r="2.500"/><path d="M6 7.500v9M6 12h9.500"/>','<path d="M4 10v4h4l9 5V5L8 10zM20.500 10v4"/>','<path d="M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"/>'];
+const names=['Unified inbox','AI agents','Automation','Broadcasting','Lead control'];
+icons.forEach((d,i)=>{const b=el(`<button type="button" title="${names[i]}" aria-label="${names[i]}"><svg class="i" viewBox="0 0 24 24">${d}</svg></button>`);b.onclick=()=>goto(i+1);$('#rail').append(b)});
 
-      <div class="heroImage">
-        <div class="heroArt" aria-hidden="true"></div>
-        <img src="hero-illustration.png" alt="Hero illustration" />
-      </div>
+/* each view plays its own little scene; run=0 stops the previous one */
+let run=0,playing=false;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const flip=(nodes,change)=>{const a=nodes.map(n=>[n,n.offsetLeft+(n.offsetParent?.offsetLeft||0),n.offsetTop+(n.offsetParent?.offsetTop||0)]);change();if(calm)return;a.forEach(([n,x,y])=>{if(!n.isConnected)return;const dx=x-n.offsetLeft-(n.offsetParent?.offsetLeft||0),dy=y-n.offsetTop-(n.offsetParent?.offsetTop||0);if(dx||dy)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.9,.3,1)'})})};
 
-      <div class="divider"></div>
-    </div>
-  </header>
+const pool=[['Lina Haddad','ig','Is the oak table still available?','Yes, it is in stock.'],['Karim Saab','wa','Can I pick up my order today?','Yes, any time until 7.'],['Nadia Farah','em','Quote for 12 office chairs','Here is your quote.'],['Omar Aziz','fb','What time do you close?','We close at 8 tonight.'],['Rana Khoury','sm','Thanks, it arrived this morning.','Great, enjoy it!'],['Sami Najjar','wa','Do you deliver on Saturday?','Yes, all day Saturday.'],['Maya Tannous','ig','Love this lamp! How much is it?','I just sent you the price.'],['Ziad Rahme','em','Invoice for last week','Attached, thank you.'],['Hala Issa','fb','Do you have it in white?','Yes, white and oak.']];
+const row=p=>el(`<div class="row">${av(p[0],p[1])}<div><strong>${p[0]}</strong><p class="ell">${p[2]}</p></div><em></em></div>`);
+const open=p=>{$('#talk1').innerHTML=`<header>${av(p[0],p[1])}<div><strong>${p[0]}</strong><p>${CH[p[1]][1]}</p></div></header><p class="b in pop">${p[2]}</p><p class="b out pop" style="animation-delay:.6s">${p[3]}</p><div class="field">Reply on ${CH[p[1]][1]}</div>`};
+let pi=0;
+const rows=$('#rows');[...pool].reverse().slice(0,8).forEach(p=>rows.append(row(p)));open(pool[8]);
+const scenes=[
+async ok=>{while(ok()){await wait(1500);if(!ok())return;const p=pool[pi++%pool.length],r=row(p);flip([...rows.children],()=>{rows.prepend(r);rows.lastChild.remove()});r.classList.add('pop');open(p);if(calm)return}},
+async ok=>{while(ok()){
+  const c=$('#aichat'),f=[...$('#facts').children];c.innerHTML='';f.forEach((x,i)=>{x.classList.remove('got');if(i<3)x.lastChild.textContent=''});
+  const say=async(who,t)=>{if(who==='out'){const d=el('<div class="b out dots pop"><i></i><i></i><i></i></div>');c.append(d);trim();await wait(750);d.remove()}if(!ok())return;c.append(el(`<p class="b ${who} pop">${t}</p>`));trim();await wait(750)};
+  const trim=()=>{const box=c.parentElement;while(c.children.length>1&&box.scrollHeight>box.clientHeight+2)c.firstChild.remove()};
+  const got=(i,t)=>{if(!ok())return;f[i].classList.add('got');if(t)f[i].lastChild.textContent=t};
+  await say('in','Hi, is the oak table still available?');if(!ok())return;got(0,'Lina Haddad');
+  await say('out','Hello Lina! Yes, it is in stock. Where should we deliver it?');if(!ok())return;got(1,'Oak table');
+  await say('in','Tripoli, please');if(!ok())return;got(2,'Tripoli');
+  await say('out','Perfect. Maya from our team will confirm the delivery with you.');if(!ok())return;got(3);
+  if(calm)return;await wait(3200)}},
+async ok=>{let k=0;while(ok()){
+  const n=$$('.node'),g=$$('.w .go');n.forEach(x=>x.classList.remove('lit'));g.forEach(x=>x.classList.remove('run'));await wait(350);
+  const b=k++%3,go=async(p,node)=>{if(p!=null)g[p].classList.add('run');await wait(p==null?0:480);if(ok())n[node].classList.add('lit');await wait(420)};
+  await go(null,0);if(!ok())return;await go(0,1);if(!ok())return;await go(1+b,2+b);if(!ok())return;await go(4+b,5);if(calm)return;await wait(1500)}},
+async ok=>{while(ok()){
+  const d=[...$('#people').children],set=(a,b,c)=>{$('#n1').textContent=a;$('#n2').textContent=b;$('#n3').textContent=c};d.forEach(x=>x.className='');set(0,0,0);await wait(500);
+  let read=0;const total=calm?1:46;
+  for(let s=1;s<=total;s++){if(!ok())return;const u=s/total*1.5;let a=0;read=0;d.forEach((x,i)=>{const q=(i%20)/20*.6+((i/20|0)/12)*.35;if(u>q){a++;const isR=u>q+.35&&(i*37+(i>>4)*13)%10<8;x.className=isR?'r':'s';if(isR)read++}});set(a,read,Math.floor(read*.3));await wait(55)}
+  if(calm)return;await wait(3500)}},
+async ok=>{while(ok()){
+  board();const h=$('.lead.hot'),cols=$$('.col');
+  for(let c=0;c<4;c++){if(c){flip($$('.lead'),()=>cols[c].children[0].after(h));tally()}
+    if(innerWidth<861){const over=$('#board').scrollWidth-$('#board').clientWidth;$('#board').style.transform=`translateX(${-over*c/3}px)`}
+    await wait(c===3?2800:1150);if(!ok())return}
+  if(calm)return}}
+];
+let wires;
+{const N=[[50,11,'New message','Any channel',1],[50,39,'What is it about?','Checked by the agent',1],[17,68,'Price','Send the price list'],[50,68,'Booking','Offer a time'],[83,68,'Something else','Ask a person'],[50,93,'Follow up','The next day',1]];
+const E=[[0,1],[1,2],[1,3],[1,4],[2,5],[3,5],[4,5]];
+$('#flow').innerHTML='<svg class="w"></svg>'+N.map(n=>`<div class="node ${n[4]?'wide':''}" style="left:${n[0]}%;top:${n[1]}%"><strong>${n[2]}</strong><span>${n[3]}</span></div>`).join('');
+wires=()=>{const f=$('#flow'),w=f.clientWidth/100,h=f.clientHeight/100,on=$$('.w .go').map(x=>x.classList.contains('run'));
+  const d=([a,b])=>{const[x,y]=N[a],[u,v]=N[b],m=(y+v)/2;return`M${x*w} ${y*h}C${x*w} ${m*h} ${u*w} ${m*h} ${u*w} ${v*h}`};
+  $('.w').innerHTML=E.map(e=>`<path d="${d(e)}"/>`).join('')+E.map((e,k)=>`<path class="go ${on[k]?'run':''}" pathLength="1" d="${d(e)}"/>`).join('')}}
+$('#people').innerHTML='<i></i>'.repeat(240);
+const L=[['New',[['Karim Saab','Sofa'],['Hala Issa','White shelf'],['Omar Aziz','Desk']]],['Contacted',[['Nadia Farah','12 office chairs'],['Sami Najjar','Bed frame']]],['Interested',[['Maya Tannous','Floor lamp'],['Ziad Rahme','Bookcase']]],['Customer',[['Rana Khoury','Dining set']]]];
+const tally=()=>$$('.col').forEach(c=>c.querySelector('h4 span').textContent=c.querySelectorAll('.lead').length);
+const board=()=>{$('#board').innerHTML=L.map(([t,l],i)=>`<div class="col"><h4>${t}<span></span></h4>${i?'':'<div class="lead hot"><strong>Lina Haddad</strong><p>Oak table</p></div>'}${l.map(x=>`<div class="lead"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div>`).join('');tally()};board();
 
-  <main>
-
-    <!-- REMOVE / REPLACE WITH -->
-    <section class="rrSection">
-      <div class="container">
-        <div class="rrGrid">
-          <div class="rrBlock">
-            <div class="rrLabel">REMOVE</div>
-            <ul class="rrList">
-              <li><span class="rrDot"></span><span>Ban risk</span></li>
-              <li><span class="rrDot"></span><span>Chaos of multiple numbers and phones</span></li>
-              <li><span class="rrDot"></span><span>Zero visibility</span></li>
-              <li><span class="rrDot"></span><span>Manual, unscalable operations</span></li>
-            </ul>
-          </div>
-
-          <div class="rrBlock">
-            <div class="rrLabel">REPLACE WITH</div>
-            <ul class="rrList">
-              <li><span class="rrDot"></span><span>Predictability</span></li>
-              <li><span class="rrDot"></span><span>Safety</span></li>
-              <li><span class="rrDot"></span><span>Control</span></li>
-              <li><span class="rrDot"></span><span>Reporting</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="centeredSection">
-      <div class="container">
-        <h2 class="sectionTitle">How it works</h2>
-        <p>Each engagement is handled as an operated service.</p>
-        <p>
-          Workflows are reviewed, configured, and executed by our team to ensure stability, compliance, and account health.
-          Activity is monitored and logged to maintain consistent performance and operational visibility.
-        </p>
-
-        <div class="divider"></div>
-      </div>
-    </section>
-
-    <!-- SERVICES AROUND WHATSAPP -->
-    <section class="centeredSection">
-      <div class="container">
-        <h2 class="sectionTitle">Services around WhatsApp</h2>
-        <p>Our services focus on WhatsApp as a communication channel.</p>
-        <p>
-          Depending on the use case, this may include outbound campaigns, notifications, or other WhatsApp-based messaging workflows.
-          Services are structured to match operational requirements and usage patterns.
-        </p>
-
-        <div class="divider"></div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="centeredSection">
-      <div class="container">
-        <h2 class="sectionTitle">Contact</h2>
-        <div class="contactCard">
-          <p>If you are exploring WhatsApp-based messaging for your organization, we’re available to discuss your use case.</p>
-          <p style="margin-bottom: 10px; color: rgba(255,255,255,0.88); font-weight: 600;">
-            Contact us on WhatsApp.
-          </p>
-
-          <a class="contactCta"
-             href="https://wa.me/96176832919?text=Hello%20Tawasal%20team%2C%0A%0AName%3A%0ABusiness%20name%3A%0A%0AWhat%20is%20the%20main%20purpose%20of%20your%20message%3F%20(choose%20one%20number)%0A1)%20Promotions%20%2F%20offers%0A2)%20Announcements%20%2F%20updates%0A3)%20Notifications%20%2F%20alerts%0A4)%20Other"
-             target="_blank" rel="noopener noreferrer">
-            Contact us on WhatsApp
-          </a>
-
-          <div style="margin-top: 10px; font-size: 13px; color: rgba(255,255,255,0.60);">
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
+/* the camera */
+const cam=$('#cam'),film=$('#film'),caps=$$('.cap'),lifts=$$('.lift'),views=$$('.view'),rb=$$('#rail button'),s0=$('.say0'),bowl=$('.bowl');
+const orbs=$$('.orbs i'),SP=[[-.42,.03,-12],[-.32,-.1,9],[.35,-.15,-8],[.42,.06,12],[-.15,.03,6]],SM=[[-.36,0,-8],[-.18,14,6],[0,0,-4],[.18,14,8],[.36,0,-6]];
+let W,H,wide,K,cur=-1,p=0,mx=0,my=0,tx=0,ty=0;
+/* x,y as share of the screen, then scale, then turns */
+const layout=()=>{W=innerWidth;H=$('.frame').clientHeight;wide=W>860;
+  const w=wide?1080:W-32,h=wide?680:Math.min(560,H-252);cam.style.setProperty('--w',w+'px');cam.style.setProperty('--h',h+'px');
+  if(wide){wires();const a=Math.min(W*.84/w,1.45),b=Math.min(W*.585/w,H*.82/h);
+    K=[[0,H*.47,a,40,0,0],[W*.163,0,b,5,-17,1.5],[W*.163,0,b*1.03,4,13,-1],[W*.163,0,b,9,-13,1],[W*.163,0,b*1.03,4,14,-1],[W*.163,0,b,7,-12,1]]}
+  else{wires();const y=(H+190)/2-H/2+14;K=[[0,Math.max(H*.42,s0.offsetTop+s0.offsetHeight+h/2+80-H/2),.94,34,0,0],...Array(5).fill([0,y,1,0,0,0])]}};
+const goto=i=>scrollTo({top:film.offsetTop+(film.offsetHeight-H)*i/5,behavior:calm?'auto':'smooth'});
+const target=()=>Math.max(0,Math.min(5,(scrollY-film.offsetTop)/(film.offsetHeight-H)*5));
+const ease=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+const step=n=>{if(n===cur)return;cur=n;const v=Math.max(0,n-1);
+  caps.forEach((c,i)=>{c.classList.toggle('on',i===n-1);c.classList.toggle('was',i<n-1)});lifts.forEach((l,i)=>l.classList.toggle('on',i===n-1));
+  if(!views[v].classList.contains('on')||!playing){views.forEach((x,i)=>x.classList.toggle('on',i===v));rb.forEach((x,i)=>x.classList.toggle('on',i===v));const id=++run;playing=true;scenes[v](()=>id===run)}};
+let last=0;
+let away=false;
+const tick=t=>{const gone=scrollY>film.offsetTop+film.offsetHeight+40;
+  if(gone!==away){away=gone;$('.frame').style.visibility=gone?'hidden':'';if(gone){run++;playing=false}else{cur=-1;p=target()}}
+  if(gone){last=t;return void requestAnimationFrame(tick)}
+  const dt=Math.min(.1,(t-last)/1000);last=t;p+=(target()-p)*(calm?1:1-Math.exp(-dt*8));tx+=(mx-tx)*Math.min(1,dt*4);ty+=(my-ty)*Math.min(1,dt*4);
+  const i=Math.min(4,Math.floor(p)),u=ease((p-i-.15)/.7),k=K[i].map((a,j)=>a+(K[i+1][j]-a)*u);
+  const dip=i&&wide?1-Math.sin(u*Math.PI)*.09:1;
+  cam.style.transform=`translate(${k[0]}px,${k[1]}px) scale(${k[2]*dip}) rotateX(${k[3]-ty*3}deg) rotateY(${k[4]+tx*4}deg) rotateZ(${k[5]}deg)`;
+  const f=1-ease((p-.06)/.32);s0.style.opacity=f;s0.style.visibility=f>.01?'visible':'hidden';s0.style.transform=`translateY(${-p*160}px)`;
+  orbs.forEach((o,j)=>{const[x,y,rz]=wide?SP[j]:SM[j],a=ease((p-.04-j*.035)/.5),X=x*W,Y=wide?y*H:s0.offsetTop+s0.offsetHeight+54+y-H/2,fl=calm?0:Math.sin(t/900+j*1.7)*9;
+    const ex=k[0]-(wide?W*.2:W*.3),ey=k[1]-(wide?H*.12:0)+j*(wide?34:0);
+    o.style.transform=`translate(${X+(ex-X)*a+tx*(j%2?-16:22)*(1-a)}px,${Y+(ey-Y)*a-Math.sin(a*Math.PI)*H*.12+fl*(1-a)}px) rotate(${rz*(1-a)}deg) scale(${1-a*.72})`;o.style.opacity=1-ease((a-.82)/.18)});
+  bowl.style.transform=`translate(${-tx*14}px,${H*.1-p*H*.05}px) rotate(${(p-1)*-7*Math.min(1,p)}deg) scale(${1+p*.05})`;
+  step(p<.45?0:Math.round(p));requestAnimationFrame(tick)};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
+layout();new ResizeObserver(layout).observe(document.documentElement);addEventListener('resize',layout);document.fonts?.ready.then(layout);
+p=target();requestAnimationFrame(tick);
+}
+</script>
 </body>
 </html>
-<!-- END: FINAL LANDING PAGE HTML -->
